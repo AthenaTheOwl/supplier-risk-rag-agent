@@ -27,6 +27,8 @@ Which suppliers disclosed export-control exposure?
 
 Then inspect the citations. If a span cannot be verified against the retrieved text, the answer should refuse instead of sounding confident.
 
+The first starter question asks what share of NVIDIA’s revenue came from one direct customer in fiscal Q2 2027. The filing says 16% for the quarter ended July 26. NVIDIA filed a late-report notice for the October quarter on December 4. As of December 8, the July filing was its latest Form 10-Q. The 16% belongs to that quarter. [July-quarter Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm) · [December 4 filing notice](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)
+
 ### Live evidence ordering
 
 The **Live evidence order** toggle lets the selected provider order the verified
@@ -57,7 +59,7 @@ For the hosted demo, paste keys directly in the sidebar. The trust model is docu
 
 ## Source corpus
 
-The checked-in sample corpus holds 20 pre-chunked excerpts under `data/sample_corpus/`. They cover export controls, customer concentration, advanced packaging, supplier capacity, third-party foundries, and long-lead equipment risk.
+The checked-in sample corpus holds 21 pre-chunked excerpts under `data/sample_corpus/`. They cover export controls, customer concentration, advanced packaging, supplier capacity, third-party foundries, and long-lead equipment risk.
 
 Full EDGAR fetch is opt-in and applies a SEC-compliant `User-Agent` plus a rate cap.
 

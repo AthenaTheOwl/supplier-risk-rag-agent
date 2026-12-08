@@ -8,6 +8,7 @@ from src.agent.answerer import SupplierRiskAgent
 from src.agent.llm import LLMClient
 from src.agent.portfolio_rollup import HoldingParseError, rollup_from_text
 from src.config import MissingKeyError, get_keys, get_model_config
+from src.retrieval.citations import Citation
 from src.retrieval.index import load_sample_corpus
 from src.retrieval.ranker import HybridRanker
 
@@ -81,6 +82,21 @@ def sidebar_keys() -> None:
         )
 
 
+def render_citation(citation: Citation) -> None:
+    company = citation.metadata.get("company", "Unknown company")
+    filing_type = citation.metadata.get("filing_type", "filing")
+    year = citation.metadata.get("year", "unknown year")
+    st.markdown(f"**[{citation.label}] {company} - {filing_type} {year}**")
+    st.code(citation.span_text, language="text")
+    st.caption(
+        f"CIK {citation.cik} | {citation.accession} | {citation.section} | "
+        f"offsets {citation.span_offsets[0]}-{citation.span_offsets[1]}"
+    )
+    url = str(citation.metadata.get("source_url", ""))
+    if url.startswith("https://www.sec.gov/Archives/edgar/data/"):
+        st.markdown(f"[Read the original SEC filing]({url})")
+
+
 def render_answer(query: str, use_live_llm: bool) -> None:
     use_reranker = bool(st.session_state.get("use_reranker", False))
     agent = load_agent(use_reranker=use_reranker)
@@ -138,15 +154,7 @@ def render_answer(query: str, use_live_llm: bool) -> None:
         if not answer.citations:
             st.write("No verified citations returned.")
         for citation in answer.citations:
-            company = citation.metadata.get("company", "Unknown company")
-            filing_type = citation.metadata.get("filing_type", "filing")
-            year = citation.metadata.get("year", "unknown year")
-            st.markdown(f"**[{citation.label}] {company} - {filing_type} {year}**")
-            st.code(citation.span_text, language="text")
-            st.caption(
-                f"CIK {citation.cik} | {citation.accession} | {citation.section} | "
-                f"offsets {citation.span_offsets[0]}-{citation.span_offsets[1]}"
-            )
+            render_citation(citation)
 
 
 def render_investor_rollup() -> None:
@@ -206,15 +214,7 @@ def render_investor_rollup() -> None:
         if not rollup.citations:
             st.write("No verified citations returned.")
         for citation in rollup.citations:
-            company = citation.metadata.get("company", "Unknown company")
-            filing_type = citation.metadata.get("filing_type", "filing")
-            year = citation.metadata.get("year", "unknown year")
-            st.markdown(f"**[{citation.label}] {company} - {filing_type} {year}**")
-            st.code(citation.span_text, language="text")
-            st.caption(
-                f"CIK {citation.cik} | {citation.accession} | {citation.section} | "
-                f"offsets {citation.span_offsets[0]}-{citation.span_offsets[1]}"
-            )
+            render_citation(citation)
 
     col_md, col_json = st.columns(2)
     with col_md:
@@ -252,6 +252,7 @@ def main() -> None:
     ask_tab, rollup_tab = st.tabs(["Ask filings", "Investor rollup"])
     with ask_tab:
         example_queries = [
+            "What share of NVIDIA revenue came from one direct customer in the second quarter of fiscal year 2027?",
             "Which suppliers in this corpus disclosed export-control exposure?",
             "Which companies disclosed customer-concentration risk?",
             "Which firms mentioned advanced packaging capacity constraints?",
