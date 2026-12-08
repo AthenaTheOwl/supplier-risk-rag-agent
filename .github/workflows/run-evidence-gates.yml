@@ -76,7 +76,7 @@ jobs:
         run: python scripts/validate_run_evidence.py
 
       - name: install project for pytest
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
 
       - name: sync dev deps
         run: uv sync --group dev
@@ -133,7 +133,7 @@ jobs:
         run: python -m trace_to_eval evidence validate /tmp/packet.json
 
       - name: install project for replay smoke
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
 
       - name: sync dev deps for replay
         working-directory: supplier-risk-rag-agent
@@ -177,7 +177,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: setup uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
 
       - name: sync dev deps (Python 3.11)
         run: uv sync --group dev --python 3.11
@@ -202,7 +202,7 @@ jobs:
           fetch-depth: 0
 
       - name: setup uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
 
       - name: sync dev deps (Python 3.11)
         run: uv sync --group dev --python 3.11
