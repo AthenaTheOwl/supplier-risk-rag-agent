@@ -8,8 +8,8 @@ from src.agent.answerer import SupplierRiskAgent
 from src.agent.llm import LLMClient
 from src.agent.portfolio_rollup import HoldingParseError, rollup_from_text
 from src.config import MissingKeyError, get_keys, get_model_config
-from src.retrieval.citations import Citation
-from src.retrieval.index import load_sample_corpus
+from src.retrieval.citations import Citation, citation_from_chunk, verify_citations
+from src.retrieval.index import DocumentChunk, load_sample_corpus
 from src.retrieval.ranker import HybridRanker
 
 
@@ -233,6 +233,51 @@ def render_investor_rollup() -> None:
         )
 
 
+def render_filing_comparison() -> None:
+    st.subheader("Compare dated SEC excerpts")
+    st.caption(
+        "Choose two filings from the same issuer. Each column shows the excerpts "
+        "in this corpus for that filing."
+    )
+    by_issuer: dict[str, dict[str, list[DocumentChunk]]] = {}
+    for chunk in load_sample_corpus():
+        meta = chunk.metadata
+        if meta.get("source") == "SEC EDGAR" and meta.get("report_period") and meta.get("filed_at"):
+            by_issuer.setdefault(chunk.cik, {}).setdefault(chunk.accession, []).append(chunk)
+    issuers = sorted(cik for cik, filings in by_issuer.items() if len(filings) > 1)
+    if not issuers:
+        st.info("No issuer has two dated filings in this corpus.")
+        return
+    cik = st.selectbox(
+        "Issuer", issuers, format_func=lambda key: next(iter(by_issuer[key].values()))[0].company
+    )
+    filings = by_issuer[cik]
+    accessions = sorted(filings, key=lambda acc: (filings[acc][0].metadata["report_period"], acc))
+
+    def filing_label(accession: str) -> str:
+        meta = filings[accession][0].metadata
+        return f"{meta['report_period']} · {meta.get('filing_type', 'filing')} filed {meta['filed_at']}"
+
+    left, right = st.columns(2)
+    first = left.selectbox("First filing", accessions, index=len(accessions) - 2, format_func=filing_label)
+    other = [acc for acc in accessions if acc != first]
+    second = right.selectbox("Second filing", other, index=len(other) - 1, format_func=filing_label)
+    for column, accession in ((left, first), (right, second)):
+        chunks = filings[accession]
+        citations = [
+            citation_from_chunk(chunk, chunk.text, label=f"{accession}/{i}")
+            for i, chunk in enumerate(chunks, 1)
+        ]
+        with column:
+            for citation in verify_citations(citations, chunks):
+                render_citation(citation)
+    if cik == "0001045810":
+        st.caption(
+            "NVIDIA's July and October 2026 concentration disclosures do not identify "
+            "which direct customers recur across quarters."
+        )
+
+
 def main() -> None:
     st.set_page_config(page_title="Supplier Risk RAG Agent", layout="wide")
     sidebar_keys()
@@ -249,9 +294,10 @@ def main() -> None:
         "deterministic cited answer."
     )
 
-    ask_tab, rollup_tab = st.tabs(["Ask filings", "Investor rollup"])
+    ask_tab, compare_tab, rollup_tab = st.tabs(["Ask filings", "Compare filings", "Investor rollup"])
     with ask_tab:
         example_queries = [
+            "What shares of NVIDIA revenue came from three direct customers in the third quarter of fiscal year 2027?",
             "What share of NVIDIA revenue came from one direct customer in the second quarter of fiscal year 2027?",
             "Which suppliers in this corpus disclosed export-control exposure?",
             "Which companies disclosed customer-concentration risk?",
@@ -270,6 +316,8 @@ def main() -> None:
         if ask and query.strip():
             render_answer(query.strip(), live_llm)
 
+    with compare_tab:
+        render_filing_comparison()
     with rollup_tab:
         render_investor_rollup()
 

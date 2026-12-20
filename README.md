@@ -1,10 +1,10 @@
 # Supplier risk RAG agent
 
-Twenty filing excerpts from ten CIKs. Ask about export controls and every answer has to point at a verbatim span; otherwise it refuses. The polite word is citation faithfulness. The useful word is receipts.
+Twenty-two filing excerpts from ten CIKs. Ask about export controls and every answer has to point at a verbatim span; otherwise it refuses. The polite word is citation faithfulness. The useful word is receipts.
 
 **Live demo:** [supplier-risk-rag-agent.streamlit.app](https://supplier-risk-rag-agent.streamlit.app)
 
-The deployed app is BYOK. Paste the key for its selected provider into the sidebar.
+Filing search, comparison and portfolio rollups work without a key. To enable live evidence ordering, paste the key for the selected provider into the sidebar.
 Anthropic is the default; an OpenAI key is required only when `LLM_PROVIDER=openai`
 is configured. Keys live in `st.session_state` for the browser session only; they
 are never logged, stored, or persisted. CI evals run without keys.
@@ -19,7 +19,7 @@ are never logged, stored, or persisted. CI evals run without keys.
 
 ## First thing to try
 
-Open the demo, paste a key into the sidebar, and ask:
+Open the demo and ask:
 
 ```text
 Which suppliers disclosed export-control exposure?
@@ -27,7 +27,7 @@ Which suppliers disclosed export-control exposure?
 
 Then inspect the citations. If a span cannot be verified against the retrieved text, the answer should refuse instead of sounding confident.
 
-The first starter question asks what share of NVIDIA’s revenue came from one direct customer in fiscal Q2 2027. The filing says 16% for the quarter ended July 26. NVIDIA filed a late-report notice for the October quarter on December 4. As of December 8, the July filing was its latest Form 10-Q. The 16% belongs to that quarter. [July-quarter Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm) · [December 4 filing notice](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)
+Open **Compare filings** to read the two dated NVIDIA disclosures side by side, without a key. For the July quarter NVIDIA reported one direct customer at 16% of revenue. For the October quarter it reported three at 14%, 11%, and 11%. Those disclosures do not identify customers across periods. The first starter question retrieves the October filing. [July-quarter Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm) · [October-quarter Form 10-Q, filed December 9](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm)
 
 ### Live evidence ordering
 
@@ -59,7 +59,7 @@ For the hosted demo, paste keys directly in the sidebar. The trust model is docu
 
 ## Source corpus
 
-The checked-in sample corpus holds 21 pre-chunked excerpts under `data/sample_corpus/`. They cover export controls, customer concentration, advanced packaging, supplier capacity, third-party foundries, and long-lead equipment risk.
+The checked-in sample corpus holds 22 pre-chunked excerpts under `data/sample_corpus/`. They cover export controls, customer concentration, advanced packaging, supplier capacity, third-party foundries, and long-lead equipment risk.
 
 Full EDGAR fetch is opt-in and applies a SEC-compliant `User-Agent` plus a rate cap.
 

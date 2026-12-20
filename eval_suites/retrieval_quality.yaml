@@ -59,3 +59,6 @@ cases:
   - id: rq_020
     query: "Who discussed capacity allocation and supplier bottlenecks affecting customer delivery schedules?"
     expected_accessions: ["0001046179-24-000041"]
+  - id: rq_021
+    query: "What shares of NVIDIA revenue came from three direct customers in the third quarter of fiscal year 2027?"
+    expected_accessions: ["0001045810-26-000101"]
