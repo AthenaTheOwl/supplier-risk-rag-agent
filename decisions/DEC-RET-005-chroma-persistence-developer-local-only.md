@@ -110,14 +110,14 @@ Chroma path on disk is gitignored.
 
 ## alternatives
 
-- Make Chroma the default for CI and the demo — adds cold-start
+- Make Chroma the default for CI and the demo: adds cold-start
   latency and stateful build-agent files for no recall lift on
   the saturated 20-case suite.
-- Commit a Chroma collection to the repo — large binary artifacts
+- Commit a Chroma collection to the repo: large binary artifacts
   that churn on every ingestion and bloat git history.
-- Thin in-memory shim against the Chroma API — parallel
+- Thin in-memory shim against the Chroma API: parallel
   implementation that has to stay in sync with the real client.
-- Switch vector store (FAISS, Qdrant, sqlite-vec) — heavier
+- Switch vector store (FAISS, Qdrant, sqlite-vec): heavier
   native dependency or less-mature local store; Chroma's
   `PersistentClient` covers the developer-local target with no
   server process.
@@ -135,15 +135,15 @@ in-memory ranker reads, so both paths agree on the chunk set.
 
 ## evidence
 
-- `src/retrieval/index.py` — the `build_chroma_collection`
+- `src/retrieval/index.py`: the `build_chroma_collection`
   function and `DocumentChunk.chroma_metadata` projection.
-- `src/retrieval/ranker.py` — the in-memory ranker that does not
+- `src/retrieval/ranker.py`: the in-memory ranker that does not
   call the helper.
-- `.gitignore` — entries that keep the Chroma persist path out
+- `.gitignore`: entries that keep the Chroma persist path out
   of git history.
-- `src/ingest/` — the ingestion path that produces chunks for
+- `src/ingest/`: the ingestion path that produces chunks for
   both consumers.
-- `DEC-DEP-001-byok-streamlit-no-committed-keys.md` — the
+- `DEC-DEP-001-byok-streamlit-no-committed-keys.md`: the
   deployed demo posture this helper does not change.
 
 ## rollback

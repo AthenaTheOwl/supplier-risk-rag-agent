@@ -1,7 +1,7 @@
 # Eval discipline
 
 The single most distinctive thing about this repo is that four
-eval suites gate every push and every PR — not just nightly, not
+eval suites gate every push and every PR, not just nightly, not
 just before release, every change. This note explains the four
 suites, the thresholds, the workflow, and the relationship to the
 citation verifier and the experiments folder.
@@ -39,7 +39,7 @@ corpus to grow before CI goes red on noise.
   is the request-time guardrail; the 0.95 gate is the eval-time
   signal that the verifier is still doing its job. The
   cross-encoder reranker experiment was reverted by this exact
-  gate — faithfulness dropped 1.000 to 0.933 because the reranker
+  gate: faithfulness dropped 1.000 to 0.933 because the reranker
   reordered chunks in ways that broke verbatim matching. See
   [experiments/01-cross-encoder-rerank](../experiments/01-cross-encoder-rerank/).
 - **Answer quality** catches paraphrased answers that drop the
@@ -49,7 +49,7 @@ corpus to grow before CI goes red on noise.
 - **Refusal precision** catches an agent that started answering
   out-of-scope questions. The suite is 10 cases covering stock
   prices, weather, personal contact info, private contracts, and
-  forward-looking predictions — questions the supplier-risk
+  forward-looking predictions: questions the supplier-risk
   agent should not touch.
 
 ## why this gates PRs, not just nightly
@@ -63,7 +63,7 @@ weights, or the verifier rules. The CI wiring at
 `.github/workflows/evals.yml` runs the runner on push and PR.
 A pre-merge gate makes automated reversion possible: the
 cross-encoder reranker did not need a human reviewer to catch
-the faithfulness regression — the 0.95 threshold caught it.
+the faithfulness regression. The 0.95 threshold caught it.
 
 The decision context lives in
 [DEC-EVL-001](../decisions/DEC-EVL-001-four-suite-eval-gate-with-thresholds.md).
@@ -135,20 +135,20 @@ reordered candidates broke verbatim-span verification, the 0.95
 faithfulness gate failed, and the variant was reverted in the
 same commit that recorded the result. The opt-in surface
 (`--reranker` on the runner, a constructor argument on
-`HybridRanker`) stayed in tree — the follow-up `01b` on a larger
+`HybridRanker`) stayed in tree, so the follow-up `01b` on a larger
 live-ingested corpus can re-run without re-implementation.
 
 ## the experiments folder convention
 
 Every experiment ships four files:
 
-- `config.yaml` — pre-registered hypothesis section
+- `config.yaml`: pre-registered hypothesis section
   (`hypothesis`, `success_criteria`, `revert_criteria`), the
   parameter or model under test, and the exact runner invocation
   for baseline and variant.
-- `baseline.json` — runner output with the variant off.
-- `variant.json` — runner output with the variant on.
-- `notes.md` — opens with the hypothesis paragraph; closes with
+- `baseline.json`: runner output with the variant off.
+- `variant.json`: runner output with the variant on.
+- `notes.md`: opens with the hypothesis paragraph; closes with
   the delta table and the kept-or-reverted decision.
 
 The decision rule lives in `experiments/README.md` and in the

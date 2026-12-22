@@ -83,12 +83,12 @@ before any network round trip.
 
 ## alternatives
 
-- Read keys from `os.environ` inside `src/agent/llm.py` — hidden env
+- Read keys from `os.environ` inside `src/agent/llm.py`: hidden env
   reads make the module untestable and silently bypass the BYOK
   contract.
-- Pass keys as positional arguments to `complete` and `stream` — adds
+- Pass keys as positional arguments to `complete` and `stream`, which adds
   call-site bookkeeping without a new failure mode.
-- Thread-local or module-global key registry — hides the dependency
+- Thread-local or module-global key registry: hides the dependency
   and breaks the explicit-is-better rule.
 
 ## rationale
@@ -102,12 +102,12 @@ invisible 401 into a precise construction-time error.
 
 ## evidence
 
-- `src/agent/llm.py` — the module docstring states the rule
+- `src/agent/llm.py`: the module docstring states the rule
   ("This module never reads environment variables").
-- `src/config.py` — the `Keys` dataclass that carries the keys.
-- `app.py` — `sidebar_keys()` populates `st.session_state` with the
+- `src/config.py`: the `Keys` dataclass that carries the keys.
+- `app.py`: `sidebar_keys()` populates `st.session_state` with the
   values; `get_keys()` reads them out.
-- `.agents/AGENTS.md` `## Domain decisions` — the BYOK paragraph.
+- `.agents/AGENTS.md` `## Domain decisions`: the BYOK paragraph.
 
 ## rollback
 

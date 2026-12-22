@@ -123,14 +123,14 @@ invocation does not pass the flag. Heavy dependencies live in the
 
 ## alternatives
 
-- Delete the reranker code entirely — discards the integration
+- Delete the reranker code entirely: discards the integration
   that the follow-up 01b experiment needs and forces re-wiring.
-- Ship reranker on by default with a feature flag — inverts the
+- Ship reranker on by default with a feature flag, which inverts the
   safe state given the documented faithfulness regression from
   experiment 01.
-- Env-var-driven activation — couples retrieval behavior to shell
+- Env-var-driven activation: couples retrieval behavior to shell
   state, breaking the determinism property R-RET-002 holds.
-- Separate `RerankingHybridRanker` subclass — parallel hierarchy
+- Separate `RerankingHybridRanker` subclass: parallel hierarchy
   for what is a composition relationship.
 
 ## rationale
@@ -148,16 +148,16 @@ the opt-in choice auditable at the command line.
 
 ## evidence
 
-- `src/retrieval/reranker.py` — the `CrossEncoderReranker` and
+- `src/retrieval/reranker.py`: the `CrossEncoderReranker` and
   the lazy `_ensure_loaded` path.
-- `src/retrieval/ranker.py` — the `reranker` and
+- `src/retrieval/ranker.py`: the `reranker` and
   `candidate_pool` constructor arguments and the search() pool
   path.
-- `experiments/01-cross-encoder-rerank/notes.md` — the reverted
+- `experiments/01-cross-encoder-rerank/notes.md`: the reverted
   experiment and the rationale for opt-in.
-- `experiments/01-cross-encoder-rerank/variant.json` — the
+- `experiments/01-cross-encoder-rerank/variant.json`: the
   faithfulness regression that drove default-off.
-- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md` — the
+- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md`: the
   production default this decision wraps.
 
 ## rollback

@@ -88,23 +88,23 @@ owner: engineering.implementation
 
 ## decision
 
-Pin the per-chunk metadata filter schema to four keys — `cik`,
-`accession`, `section`, and a free-form `metadata` dict — and
+Pin the per-chunk metadata filter schema to four keys: `cik`,
+`accession`, `section`, and a free-form `metadata` dict, and
 pre-pass the filter dict in `HybridRanker._matches_filters`
 before BM25 and cosine scoring. Scalar values match by equality;
 list, tuple, and set values match by membership.
 
 ## alternatives
 
-- Post-filter after ranking — wastes BM25 and cosine work on
+- Post-filter after ranking: wastes BM25 and cosine work on
   chunks the caller has already excluded; matters on the larger
   Chroma path.
-- Free-form filter callable — flexible but pushes filter naming
+- Free-form filter callable: flexible but pushes filter naming
   to the caller; the four named keys map to the SEC filing
   taxonomy the corpus is built on.
-- Query-string mini-language — adds a parser and operator
+- Query-string mini-language: adds a parser and operator
   semantics for no benefit over a dict at current scope.
-- Filter only on `metadata` — loses the first-class type info on
+- Filter only on `metadata`: loses the first-class type info on
   `cik`, `accession`, and `section`.
 
 ## rationale
@@ -120,11 +120,11 @@ a parser.
 
 ## evidence
 
-- `src/retrieval/ranker.py` — the `_matches_filters` helper.
-- `src/retrieval/index.py` — the `DocumentChunk` fields and the
+- `src/retrieval/ranker.py`: the `_matches_filters` helper.
+- `src/retrieval/index.py`: the `DocumentChunk` fields and the
   `chroma_metadata` projection.
-- `src/agent/planner.py` — a caller that builds filter dicts.
-- `eval_suites/retrieval_quality.yaml` — the filter path runs
+- `src/agent/planner.py`: a caller that builds filter dicts.
+- `eval_suites/retrieval_quality.yaml`: the filter path runs
   under the recall@5 gate through the planner.
 
 ## rollback

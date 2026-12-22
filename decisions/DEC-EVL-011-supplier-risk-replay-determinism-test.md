@@ -245,7 +245,7 @@ shape.
 The per-second timestamp bug surfaced as a missing-ledger
 assertion failure during the fixture's first local run. Three
 replays inside the same wall-clock second collided on the ledger
-filename — only one ledger file appeared, and the set-difference
+filename: only one ledger file appeared, and the set-difference
 that counts fresh ledgers per iteration dropped to zero on every
 rerun after the first. The microsecond-resolution fix preserves
 the chronological-ordering property the directory-snapshot logic

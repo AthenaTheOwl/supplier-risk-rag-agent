@@ -41,14 +41,14 @@ as a documented artifact."
 
 ## evidence
 
-- `experiments/01-cross-encoder-rerank/notes.md` — the format the
+- `experiments/01-cross-encoder-rerank/notes.md`: the format the
   pattern produced.
-- `baseline.json` and `variant.json` — the measured deltas that
+- `baseline.json` and `variant.json`: the measured deltas that
   drove the revert.
-- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md` — the
+- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md`: the
   decision that recorded the result.
 - `DEC-RET-004-opt-in-reranker-via-constructor-and-runner-flag.md`
-  — the decision that kept the wiring opt-in so the experiment
+  records the decision that kept the wiring opt-in so the experiment
   can be re-run on a larger corpus without re-implementation.
 
 ## promotion path

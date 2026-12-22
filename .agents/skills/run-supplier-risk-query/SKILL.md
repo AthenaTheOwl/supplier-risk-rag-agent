@@ -81,9 +81,9 @@ behavior. Key rules:
 
 ## Scripts
 
-- `scripts/voice_lint.py` — voice rules the published answer copy
+- `scripts/voice_lint.py`: voice rules the published answer copy
   must pass when the answer ships to the demo or to a brief.
-- `src/evals/runner.py` — deterministic suite that scores citation
+- `src/evals/runner.py`: deterministic suite that scores citation
   faithfulness, retrieval recall@5, abstention precision, and
   refusal correctness. Run before any prompt or model change.
 

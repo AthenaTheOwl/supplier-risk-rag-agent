@@ -120,14 +120,14 @@ production code changes today.
 
 ## alternatives
 
-- In-place edit of the existing Citation shape — the path
+- In-place edit of the existing Citation shape: the path
   DEC-CIT-002's `reversible: false` flag already forbids.
-- Type-deprecation library — adds a dependency for a problem
+- Type-deprecation library: adds a dependency for a problem
   that has not happened yet.
-- No mitigation (accept `reversible: false` as terminal) —
+- No mitigation (accept `reversible: false` as terminal):
   honest about today's lock-in but leaves a future maintainer
   with no forward route.
-- Land CitationV2 now without a consumer — adds dead code and a
+- Land CitationV2 now without a consumer: adds dead code and a
   parallel shape every consumer has to ignore.
 
 ## rationale
@@ -147,13 +147,13 @@ allowed to proceed.
 
 ## evidence
 
-- `DEC-CIT-002-citations-carry-filing-level-identifiers.md` —
+- `DEC-CIT-002-citations-carry-filing-level-identifiers.md`:
   the original DEC.
-- `docs/citation-shape-evolution.md` — the V2 sketch, migration
+- `docs/citation-shape-evolution.md`: the V2 sketch, migration
   path, and ship-or-reverse conditions.
-- `src/retrieval/citations.py` — the current Citation
+- `src/retrieval/citations.py`: the current Citation
   dataclass.
-- `DEC-EVL-001-four-suite-eval-gate-with-thresholds.md` — the
+- `DEC-EVL-001-four-suite-eval-gate-with-thresholds.md`: the
   gate that runs at every migration step.
 
 ## rollback

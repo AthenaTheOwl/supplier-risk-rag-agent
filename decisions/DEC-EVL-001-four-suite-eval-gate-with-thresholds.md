@@ -102,12 +102,12 @@ single failed suite blocks merge.
 
 ## alternatives
 
-- Single composite gate — hides which failure mode regressed.
-- No gate (review-only) — would have shipped the cross-encoder
+- Single composite gate: hides which failure mode regressed.
+- No gate (review-only): would have shipped the cross-encoder
   faithfulness regression.
-- Post-merge only (nightly) — breaks the
+- Post-merge only (nightly): breaks the
   eval-suite-required-before-prompt-change policy.
-- Looser thresholds — breaks automated reversion.
+- Looser thresholds: breaks automated reversion.
 
 ## rationale
 
@@ -120,11 +120,11 @@ the gate carries weight.
 ## evidence
 
 - The four suite files under `eval_suites/`.
-- `src/evals/runner.py` — the runner that computes per-suite metrics.
-- `.github/workflows/evals.yml` — the CI wiring.
-- `.agents/policies/eval-suite-required-before-prompt-change.yaml` —
+- `src/evals/runner.py`: the runner that computes per-suite metrics.
+- `.github/workflows/evals.yml`: the CI wiring.
+- `.agents/policies/eval-suite-required-before-prompt-change.yaml`:
   the policy that requires a pre-merge eval pass.
-- `experiments/01-cross-encoder-rerank/notes.md` — the reverted
+- `experiments/01-cross-encoder-rerank/notes.md`: the reverted
   experiment that the faithfulness gate caught.
 
 ## rollback

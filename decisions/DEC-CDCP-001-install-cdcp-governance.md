@@ -106,12 +106,12 @@ policy files, three state machines, and four workflow declarations.
 
 ## alternatives
 
-- Keep the flat `DECISIONS.md` — generates no executable gate.
-- Framework stack (LangGraph, CrewAI, Strands) — framework soup;
+- Keep the flat `DECISIONS.md`: generates no executable gate.
+- Framework stack (LangGraph, CrewAI, Strands): framework soup;
   does not change behavior the gates check.
-- Base CDCP without operating-model layer — leaves the
+- Base CDCP without operating-model layer: leaves the
   prompt-or-model-change gap open.
-- 12-screen control-plane SaaS — premature; markdown ledgers cover
+- 12-screen control-plane SaaS: premature; markdown ledgers cover
   the audit-trail need at current artifact volume.
 
 ## rationale
@@ -126,16 +126,16 @@ not via hope.
 
 ## evidence
 
-- `specs/0001-cognitive-delivery-control-plane/` — the spec ledger
+- `specs/0001-cognitive-delivery-control-plane/`: the spec ledger
   this DEC resolves.
-- `../athena-site/ops/control-plane.md` — the cross-repo charter
+- `../athena-site/ops/control-plane.md`: the cross-repo charter
   that names the six artifact types.
-- `../athena-site/ops/schemas/decision.schema.json` — the contract
+- `../athena-site/ops/schemas/decision.schema.json`: the contract
   this DEC parses against.
 - `../athena-site/ops/schemas/role.schema.json`,
-  `tool.schema.json`, `policy.schema.json` — the contracts the
+  `tool.schema.json`, `policy.schema.json`, the contracts the
   operating-model layer parses against.
-- `DECISIONS.md` — the legacy flat file the install replaces for
+- `DECISIONS.md`: the legacy flat file the install replaces for
   per-requirement tracking; the four narrative decisions there get
   migrated to DEC-* shape as their owning subsystem earns its spec.
 

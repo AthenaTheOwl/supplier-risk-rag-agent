@@ -41,15 +41,15 @@ measure.
 
 ## evidence
 
-- `experiments/01-cross-encoder-rerank/notes.md` — the saturated
+- `experiments/01-cross-encoder-rerank/notes.md`: the saturated
   baseline section spells out the headroom argument.
-- `experiments/01-cross-encoder-rerank/variant.json` — the
+- `experiments/01-cross-encoder-rerank/variant.json`: the
   measured faithfulness regression that drove the revert.
-- `DEC-RET-001` — the production default that documents the
+- `DEC-RET-001`: the production default that documents the
   rejection of cross-encoder rerank.
-- `DEC-RET-002` — the deterministic hashing embedder default
+- `DEC-RET-002`: the deterministic hashing embedder default
   that paired with DEC-RET-001 to keep the path keyless.
-- `eval_suites/retrieval_quality.yaml` — the 20-case suite that
+- `eval_suites/retrieval_quality.yaml`: the 20-case suite that
   saturates at recall@5 = 1.000 under the hybrid.
 
 ## promotion path

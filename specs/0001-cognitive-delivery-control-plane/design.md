@@ -106,19 +106,19 @@ Walks `.agents/policies/*.yaml`, validates each against
 
 ## Cross-repo links
 
-- `../athena-site/ops/control-plane.md` — the charter naming the
+- `../athena-site/ops/control-plane.md`: the charter naming the
   contracts.
-- `../athena-site/ops/schemas/decision.schema.json` — the contract for
+- `../athena-site/ops/schemas/decision.schema.json`: the contract for
   DEC files in this repo.
-- `../athena-site/ops/schemas/role.schema.json` — the contract for
+- `../athena-site/ops/schemas/role.schema.json`: the contract for
   role files.
-- `../athena-site/ops/schemas/tool.schema.json` — the contract for
+- `../athena-site/ops/schemas/tool.schema.json`: the contract for
   the tool registry.
-- `../athena-site/ops/schemas/policy.schema.json` — the contract for
+- `../athena-site/ops/schemas/policy.schema.json`: the contract for
   policy files.
-- `../athena-site/ops/schemas/skill.schema.json` — the contract for
+- `../athena-site/ops/schemas/skill.schema.json`: the contract for
   SKILL.md front-matter.
-- `../athena-site/ops/schemas/dream-output.schema.json` — the
+- `../athena-site/ops/schemas/dream-output.schema.json`: the
   contract for future dream outputs.
 
 ## Failure modes
