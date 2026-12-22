@@ -146,13 +146,13 @@ accept the latency tradeoff.
 
 ## alternatives
 
-- Keep the reranker as a code path with no UI hook — defers the
+- Keep the reranker as a code path with no UI hook: defers the
   user-flip surface that has been pending since experiment 01.
-- Ship the reranker as default and revert the hybrid — rejected by
+- Ship the reranker as default and revert the hybrid: rejected by
   the faithfulness gate; the regression reproduced in experiment 02.
-- Auto-select the reranker by a hidden rule — black-box behavior;
+- Auto-select the reranker by a hidden rule: black-box behavior;
   the opt-in switch keeps the tradeoff explicit at the call site.
-- Env-var activation — rejected by DEC-RET-004 already (couples
+- Env-var activation: rejected by DEC-RET-004 already (couples
   retrieval behavior to shell state).
 
 ## rationale
@@ -173,17 +173,17 @@ installed.
 
 ## evidence
 
-- `src/retrieval/reranker.py` — the graceful-fallback contract.
-- `src/retrieval/ranker.py` — the composition path for the reranker.
-- `src/evals/runner.py` — the `--reranker` flag and the
+- `src/retrieval/reranker.py`: the graceful-fallback contract.
+- `src/retrieval/ranker.py`: the composition path for the reranker.
+- `src/evals/runner.py`: the `--reranker` flag and the
   `with_reranker` JSON config field.
-- `app.py` — the Streamlit sidebar checkbox.
-- `tests/test_cross_encoder.py` — the five mocked tests.
+- `app.py`: the Streamlit sidebar checkbox.
+- `tests/test_cross_encoder.py`: the five mocked tests.
 - `experiments/02-cross-encoder-opt-in/baseline.json` and
-  `metrics.json` — the A/B numbers.
-- `experiments/02-cross-encoder-opt-in/notes.md` — the comparison
+  `metrics.json`: the A/B numbers.
+- `experiments/02-cross-encoder-opt-in/notes.md`: the comparison
   writeup.
-- `DEC-RET-001`, `DEC-RET-004` — the production default and the
+- `DEC-RET-001`, `DEC-RET-004`: the production default and the
   opt-in promise this DEC amends.
 
 ## rollback

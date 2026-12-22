@@ -86,11 +86,11 @@ type.
 
 ## alternatives
 
-- Require callers to unwrap before calling — every call site has to
+- Require callers to unwrap before calling: every call site has to
   remember; one missed unwrap surfaces as a confusing AttributeError.
-- Accept any duck-typed object — loose typing turns a wrong-shape
+- Accept any duck-typed object: loose typing turns a wrong-shape
   input into a deep runtime failure.
-- Two functions (one per shape) — invites drift.
+- Two functions (one per shape): invites drift.
 
 ## rationale
 
@@ -101,10 +101,10 @@ case into a precise TypeError at the boundary.
 
 ## evidence
 
-- `src/retrieval/citations.py` — the `_to_chunk` helper.
-- `src/agent/answerer.py` — calls the verifier with `SearchResult`
+- `src/retrieval/citations.py`: the `_to_chunk` helper.
+- `src/agent/answerer.py`: calls the verifier with `SearchResult`
   objects directly.
-- `tests/test_citations.py` — covers both call shapes.
+- `tests/test_citations.py`: covers both call shapes.
 
 ## rollback
 

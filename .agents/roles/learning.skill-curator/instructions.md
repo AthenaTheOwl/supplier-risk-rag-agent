@@ -32,7 +32,7 @@ invented from scratch.
   `human_approval`).
 - A `decision_memo` artifact at `decisions/DEC-SKL-<n>-<slug>.md`
   recording the rationale, the alternatives, and the rollback path
-  (`reversible: true` — skills can be unshipped).
+  (`reversible: true`, so skills can be unshipped).
 - An updated `.agents/CATALOG.md` "Graduated" section entry.
 
 ## Boundaries
@@ -47,7 +47,7 @@ invented from scratch.
 
 ## Workflow
 
-1. Read the pattern evidence — either three commit refs that share
+1. Read the pattern evidence: either three commit refs that share
    the same shape, or a dream candidate JSON object with
    `kind: skill_patch` and an evidence array.
 2. Check that no existing graduated skill already covers the

@@ -107,14 +107,14 @@ the same recall@5 on every run with no vendor key. The
 
 ## alternatives
 
-- OpenAI `text-embedding-3-small` as default — forces a vendor key
+- OpenAI `text-embedding-3-small` as default: forces a vendor key
   on every CI run and a per-query network round trip.
-- `text-embedding-3-large` or BGE-large — larger vectors and a
+- `text-embedding-3-large` or BGE-large: larger vectors and a
   model artifact for no recall lift on the saturated sample
   corpus.
-- sentence-transformers MiniLM — pulls torch into the deployed
+- sentence-transformers MiniLM: pulls torch into the deployed
   demo and CI image for no payoff at current corpus size.
-- Cached embeddings file — saves the round trip but adds a
+- Cached embeddings file: saves the round trip but adds a
   stale-cache failure mode whenever the corpus changes.
 
 ## rationale
@@ -129,17 +129,17 @@ secrets needed for CI or the deployed demo.
 
 ## evidence
 
-- `src/retrieval/embedder.py` — the `HashingEmbedder` (default)
+- `src/retrieval/embedder.py`: the `HashingEmbedder` (default)
   and `OpenAIEmbedder` (opt-in) implementations.
-- `src/retrieval/ranker.py` — the `HybridRanker.__init__` line
+- `src/retrieval/ranker.py`: the `HybridRanker.__init__` line
   that picks `HashingEmbedder` when no embedder is passed.
-- `eval_suites/retrieval_quality.yaml` — the recall@5 >= 0.7 gate
+- `eval_suites/retrieval_quality.yaml`: the recall@5 >= 0.7 gate
   the deterministic path holds at 1.000.
-- `experiments/01-cross-encoder-rerank/baseline.json` — captured
+- `experiments/01-cross-encoder-rerank/baseline.json`: captured
   baseline showing the deterministic recall@5.
-- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md` — the
+- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md`: the
   weighted score that consumes the hashing vectors.
-- `DEC-DEP-001-byok-streamlit-no-committed-keys.md` — the BYOK
+- `DEC-DEP-001-byok-streamlit-no-committed-keys.md`: the BYOK
   posture this default matches.
 
 ## rollback

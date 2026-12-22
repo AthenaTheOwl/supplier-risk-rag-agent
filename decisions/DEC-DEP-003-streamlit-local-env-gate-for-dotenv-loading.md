@@ -88,10 +88,10 @@ even if a stray `.env` lands on the deploy host.
 
 ## alternatives
 
-- Always call `load_dotenv()` — a stray `.env` on deploy silently
+- Always call `load_dotenv()`: a stray `.env` on deploy silently
   breaks BYOK.
-- Never load `.env` — local development becomes painful.
-- Filename-based gating (`secrets.local.env`) — implicit; the
+- Never load `.env`: local development becomes painful.
+- Filename-based gating (`secrets.local.env`): implicit; the
   env-var gate is explicit.
 
 ## rationale
@@ -104,10 +104,10 @@ does not set the variable.
 
 ## evidence
 
-- `src/config.py` — the `_load_local_env_if_allowed` gate.
-- `README.md` — the local-dev opt-in section.
-- `docs/trust_model.md` — the no-env-on-deploy rule.
-- `.env.example` — the developer-facing template.
+- `src/config.py`: the `_load_local_env_if_allowed` gate.
+- `README.md`: the local-dev opt-in section.
+- `docs/trust_model.md`: the no-env-on-deploy rule.
+- `.env.example`: the developer-facing template.
 
 ## rollback
 

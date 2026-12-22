@@ -83,11 +83,11 @@ entry with the failed gate named.
 
 ## alternatives
 
-- Per-release JSON under `reports/` only — files rot; the ledger is
+- Per-release JSON under `reports/` only: files rot; the ledger is
   the single append-only artifact.
-- GitHub Actions run history — bounded retention; in-repo ledger
+- GitHub Actions run history: bounded retention; in-repo ledger
   survives a platform change.
-- Fully automated ledger writer in CI — premature; the ledger is
+- Fully automated ledger writer in CI: premature; the ledger is
   small enough for human edits and automation locks in the current
   suite shape.
 
@@ -101,10 +101,10 @@ tractable at the current cadence.
 
 ## evidence
 
-- `ops/RELEASE_LEDGER.md` — the ledger file.
-- `.agents/AGENTS.md` `## Workflow conventions` — the rule that names
+- `ops/RELEASE_LEDGER.md`: the ledger file.
+- `.agents/AGENTS.md` `## Workflow conventions`: the rule that names
   the ledger as the per-release proof surface.
-- `experiments/01-cross-encoder-rerank/notes.md` — the reverted
+- `experiments/01-cross-encoder-rerank/notes.md`: the reverted
   artifact the ledger references.
 
 ## rollback

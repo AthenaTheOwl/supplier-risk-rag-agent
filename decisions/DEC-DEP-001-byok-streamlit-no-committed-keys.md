@@ -93,13 +93,13 @@ Local dev keeps a `.env` fallback gated behind `STREAMLIT_LOCAL=1`.
 
 ## alternatives
 
-- Platform-paid keys — linear hosting cost in visitor traffic and a
+- Platform-paid keys: linear hosting cost in visitor traffic and a
   weaker auditability story.
-- No public demo — removes the load-bearing artifact reviewers click
+- No public demo: removes the load-bearing artifact reviewers click
   through to.
-- Paid-tier-only — premature; adds auth/billing/rate-limiting for no
+- Paid-tier-only: premature; adds auth/billing/rate-limiting for no
   measured demand.
-- Read `st.secrets` for fallback — muddies the trust contract
+- Read `st.secrets` for fallback: muddies the trust contract
   visitors cannot audit.
 
 ## rationale
@@ -113,13 +113,13 @@ env gate keeps local dev convenient without silently importing
 
 ## evidence
 
-- `app.py` — the sidebar and the missing-key fallback.
-- `docs/trust_model.md` — the four documented rules.
-- `.env.example` — the sole env file shipped.
-- `.gitignore` — the `.env` and `.streamlit/secrets.toml` ignore
+- `app.py`: the sidebar and the missing-key fallback.
+- `docs/trust_model.md`: the four documented rules.
+- `.env.example`: the sole env file shipped.
+- `.gitignore`: the `.env` and `.streamlit/secrets.toml` ignore
   lines.
-- `README.md` — the public BYOK section.
-- `src/config.py` — the `STREAMLIT_LOCAL` env check.
+- `README.md`: the public BYOK section.
+- `src/config.py`: the `STREAMLIT_LOCAL` env check.
 
 ## rollback
 

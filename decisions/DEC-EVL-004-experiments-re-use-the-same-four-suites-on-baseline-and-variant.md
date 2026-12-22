@@ -93,10 +93,10 @@ experiment folder carries `baseline.json`, `variant.json`, and a
 
 ## alternatives
 
-- Custom one-off eval set per experiment — experiments become
+- Custom one-off eval set per experiment: experiments become
   incomparable.
-- Variant-only evals; trust last CI baseline — CI baseline drifts.
-- Stress corpus only — measures load we do not serve.
+- Variant-only evals; trust last CI baseline. CI baseline drifts.
+- Stress corpus only: measures load we do not serve.
 
 ## rationale
 
@@ -108,10 +108,10 @@ in 2026-W21 formalizes the contract.
 
 ## evidence
 
-- `src/evals/runner.py` — the `--json` and variant flags.
+- `src/evals/runner.py`: the `--json` and variant flags.
 - `experiments/01-cross-encoder-rerank/{baseline,variant}.json` and
-  `notes.md` — the canonical reverted artifact.
-- `.agents/skills/run-experiment-with-revert/SKILL.md` — the skill
+  `notes.md`: the canonical reverted artifact.
+- `.agents/skills/run-experiment-with-revert/SKILL.md`: the skill
   that codifies the workflow.
 
 ## rollback

@@ -84,12 +84,12 @@ does not hard-code a vendor name.
 
 ## alternatives
 
-- Hard-code the provider in `app.py` — forces a code edit on every
+- Hard-code the provider in `app.py`: forces a code edit on every
   customer deploy and makes the choice implicit.
-- Per-request switch via sidebar dropdown — adds UI surface and
+- Per-request switch via sidebar dropdown: adds UI surface and
   per-query bookkeeping for a use case that wants workspace-level
   standardization.
-- Lock to Anthropic; ship an OpenAI fork — two surfaces to test, two
+- Lock to Anthropic; ship an OpenAI fork: two surfaces to test, two
   surfaces to release.
 
 ## rationale
@@ -103,10 +103,10 @@ assume Claude wording (DEC-LLM-001).
 
 ## evidence
 
-- `src/config.py` — `get_model_config()` reads `LLM_PROVIDER`.
-- `src/agent/llm.py` — dispatches on `self.config.provider`.
-- `app.py` — reads `ModelConfig` without hard-coding a vendor.
-- `README.md` — documents the model id and the env-var switch.
+- `src/config.py`: `get_model_config()` reads `LLM_PROVIDER`.
+- `src/agent/llm.py`: dispatches on `self.config.provider`.
+- `app.py`: reads `ModelConfig` without hard-coding a vendor.
+- `README.md`: documents the model id and the env-var switch.
 
 ## rollback
 

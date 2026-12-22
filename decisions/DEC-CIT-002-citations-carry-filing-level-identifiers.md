@@ -90,11 +90,11 @@ from a chunk and a verbatim span, raising on missing spans.
 
 ## alternatives
 
-- Span text + chunk_id only — loses the audit trail to the source
+- Span text + chunk_id only: loses the audit trail to the source
   filing.
-- Lazy-load filing identifiers at render time — couples the rendered
+- Lazy-load filing identifiers at render time, which couples the rendered
   citation to in-memory corpus state.
-- Mutable dataclass — citations could be edited after the verifier
+- Mutable dataclass: citations could be edited after the verifier
   signed off; audit trail unreliable.
 
 ## rationale
@@ -107,10 +107,10 @@ verifier signed off on is what gets rendered.
 
 ## evidence
 
-- `src/retrieval/citations.py` — the `Citation` dataclass and the
+- `src/retrieval/citations.py`: the `Citation` dataclass and the
   `citation_from_chunk` factory.
-- `app.py` — the citations expander reads `Citation.as_dict()`.
-- `tests/test_citations.py` — verifier tests against the dataclass
+- `app.py`: the citations expander reads `Citation.as_dict()`.
+- `tests/test_citations.py`: verifier tests against the dataclass
   shape.
 
 ## rollback

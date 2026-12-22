@@ -77,10 +77,10 @@ insufficiency, and an unsupported portfolio is refused.
 
 ## alternatives
 
-- LLM synthesis - adds claims before the verifier boundary.
-- Live brokerage import - adds auth, privacy handling, and vendor
+- LLM synthesis: adds claims before the verifier boundary.
+- Live brokerage import: adds auth, privacy handling, and vendor
   setup outside the MVP.
-- Direct keyword scan - bypasses the ranker output shape used by the
+- Direct keyword scan: bypasses the ranker output shape used by the
   citation verifier.
 
 ## rationale

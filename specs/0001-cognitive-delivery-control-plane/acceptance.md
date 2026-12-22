@@ -40,7 +40,7 @@ Spec 0001 is done when:
 - No edits to `app.py`, `src/agent/prompts/`, or `src/retrieval/`.
   The deployed Streamlit app stays untouched.
 - No backfill DECs for retrieval, agent, ingestion, or eval
-  requirements in this pass — those R-* IDs land when each subsystem
+  requirements in this pass. Those R-* IDs land when each subsystem
   earns its own spec (`0002-ingestion`, `0003-retrieval`, etc.) and
   the DECs land alongside.
 - No first dream output; the README documents the format and the

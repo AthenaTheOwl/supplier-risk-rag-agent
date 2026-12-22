@@ -45,19 +45,19 @@ follow-up section in its notes lists three more candidates (01b,
 author from re-deriving the file layout. The skill also gives the
 `learning.dream-orchestrator` a structured artifact to reference
 in future `counterfactual` mode runs (replay one past run with a
-different prompt, model, or parameter — the experiment skill
+different prompt, model, or parameter: the experiment skill
 names the file layout the counterfactual produces).
 
 ## evidence
 
-- `experiments/01-cross-encoder-rerank/notes.md` — the format the
+- `experiments/01-cross-encoder-rerank/notes.md`: the format the
   skill formalizes.
-- `experiments/01-cross-encoder-rerank/config.yaml` — the
+- `experiments/01-cross-encoder-rerank/config.yaml`: the
   pre-registered hypothesis section that becomes the skill
   template.
-- `baseline.json` and `variant.json` — the JSON shape the eval
+- `baseline.json` and `variant.json`: the JSON shape the eval
   runner already produces under `--json`.
-- `DEC-RET-001` and `DEC-RET-004` — the decisions that named the
+- `DEC-RET-001` and `DEC-RET-004`: the decisions that named the
   pattern (DEC-RET-001) and kept the wiring opt-in (DEC-RET-004)
   so a re-run does not need re-implementation.
 

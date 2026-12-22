@@ -91,10 +91,10 @@ failure mode: `retrieval_quality` for chunk recall,
 
 ## alternatives
 
-- One big eval suite with mixed cases — turns a failure into a
+- One big eval suite with mixed cases: turns a failure into a
   triage problem.
-- Per-module suites (one per `src/` file) — drifts with refactors.
-- Fold `supplier_risk_questions` into `retrieval_quality` — the
+- Per-module suites (one per `src/` file): drifts with refactors.
+- Fold `supplier_risk_questions` into `retrieval_quality`: the
   composed-answer signal would pass-mask a recall regression.
 
 ## rationale
@@ -109,7 +109,7 @@ mechanical.
 ## evidence
 
 - The four suite YAMLs under `eval_suites/`.
-- `experiments/01-cross-encoder-rerank/notes.md` — the reranker fired
+- `experiments/01-cross-encoder-rerank/notes.md`: the reranker fired
   faithfulness specifically, not retrieval; the per-suite split paid
   off as the gate reported the right failure mode.
 

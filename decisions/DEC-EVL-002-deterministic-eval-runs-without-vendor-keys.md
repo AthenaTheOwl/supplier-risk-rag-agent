@@ -92,11 +92,11 @@ metric numbers.
 
 ## alternatives
 
-- Live Anthropic + OpenAI on every CI run — costs scale, flake scales,
+- Live Anthropic + OpenAI on every CI run: costs scale, flake scales,
   outputs are non-deterministic.
-- Skip evals when no key has been wired up — silently turns the gate
+- Skip evals when no key has been wired up: silently turns the gate
   off in CI.
-- Hash-based mock LLM — drifts from real behavior; the suites already
+- Hash-based mock LLM: drifts from real behavior; the suites already
   cover deterministic-checkable properties.
 
 ## rationale
@@ -110,11 +110,11 @@ contract.
 
 ## evidence
 
-- `src/evals/runner.py` — no LLM imports; deterministic path.
-- `src/retrieval/embedder.py` — `HashingEmbedder` is deterministic.
-- `src/retrieval/ranker.py` — hybrid with no network dependency.
-- `src/retrieval/citations.py` — span verifier with no LLM call.
-- `.github/workflows/evals.yml` — runs without secrets.
+- `src/evals/runner.py`: no LLM imports; deterministic path.
+- `src/retrieval/embedder.py`: `HashingEmbedder` is deterministic.
+- `src/retrieval/ranker.py`: hybrid with no network dependency.
+- `src/retrieval/citations.py`: span verifier with no LLM call.
+- `.github/workflows/evals.yml`: runs without secrets.
 
 ## rollback
 

@@ -41,4 +41,4 @@ If the delta is small or mixed, the experiment stays here as a documented dead-e
 
 ## Index
 
-- [01-cross-encoder-rerank](./01-cross-encoder-rerank/) — adds a learned cross-encoder on top of the deterministic hybrid ranker.
+- [01-cross-encoder-rerank](./01-cross-encoder-rerank/): adds a learned cross-encoder on top of the deterministic hybrid ranker.

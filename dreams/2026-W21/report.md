@@ -1,9 +1,9 @@
-# dream 2026-W21 — supplier-risk-rag-agent
+# dream 2026-W21: supplier-risk-rag-agent
 
 First production run of the `learning.dream-orchestrator` role on
 this repo. Lookback window: 2026-05-18 to 2026-05-24 (seven days).
 
-## Modes run (v1 — three of eight)
+## Modes run (v1: three of eight)
 
 - `memory_consolidation`
 - `skill_extraction`
@@ -65,27 +65,27 @@ each one.
 
 Five modes do not run in v1. Reopen preconditions below.
 
-- `failure_clustering` — no test failures, no gate failures, no
+- `failure_clustering`: no test failures, no gate failures, no
   postmortems landed during the lookback window. Reopen when at
   least one failure cluster appears in `ops/event-log/`.
-- `adversarial_simulation` — the citation span verifier and the
+- `adversarial_simulation`: the citation span verifier and the
   refusal classifier are the natural targets, but a productive
   adversarial pass needs a generation budget and a safe sandbox
   the orchestrator does not yet have wired. Reopen when the
   `adversarial-test-generation` skill graduates and the
   generation budget is named.
-- `counterfactual` — counterfactual mode is what produced the
+- `counterfactual`: counterfactual mode is what produced the
   `01-cross-encoder-rerank` revert decision. The next
   counterfactual candidate is the `01b` follow-up against a
   larger live-EDGAR corpus; that needs a full ingestion run
   (`run_ingest --full-fetch`) which is a developer-local step.
   Reopen when an `01b` baseline lands in `experiments/`.
-- `prompt_patch_generation` — no prompt drift signal yet. The
+- `prompt_patch_generation`: no prompt drift signal yet. The
   default Claude model is current (`claude-sonnet-4-6`) and the
   `eval-suite-required-before-prompt-change` policy blocks
   prompt edits without paired evals. Reopen when the prompt
   suite shows quality drift across consecutive runs.
-- `architecture_drift_detection` — runs structurally across the
+- `architecture_drift_detection`: runs structurally across the
   spec ledger versus the file tree. After today's R-RET-002..005
   backfill the allowlist drops to twelve deferred IDs across
   specs 0003, 0004, 0005, 0006. The drift signal is already

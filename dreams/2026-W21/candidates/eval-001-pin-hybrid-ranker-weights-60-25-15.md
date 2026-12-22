@@ -50,14 +50,14 @@ the diff at PR time.
 
 ## evidence
 
-- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md` —
+- `DEC-RET-001-hybrid-bm25-cosine-term-overlap-weighted.md`:
   names the 60/25/15 split and the 0.03 zero-overlap factor.
 - `src/retrieval/ranker.py` lines around `combined = (0.60 *
-  bm25_norm) + (0.25 * vector_score) + (0.15 * overlap_ratio)` —
+  bm25_norm) + (0.25 * vector_score) + (0.15 * overlap_ratio)`:
   the arithmetic the test pins.
-- `tests/test_ranker.py` — the behavioral coverage this test
+- `tests/test_ranker.py`: the behavioral coverage this test
   complements (it does not replace it).
-- `specs/0002-retrieval/requirements.md` R-RET-001 — the
+- `specs/0002-retrieval/requirements.md` R-RET-001: the
   requirement the decision resolves.
 
 ## promotion path

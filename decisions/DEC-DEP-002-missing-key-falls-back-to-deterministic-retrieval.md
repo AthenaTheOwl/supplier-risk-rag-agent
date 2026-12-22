@@ -90,10 +90,10 @@ user-facing message names the fallback explicitly.
 
 ## alternatives
 
-- Refuse to answer without a key — paywalls the demo.
-- Silently call a platform-paid LLM — bills the project owner per
+- Refuse to answer without a key: paywalls the demo.
+- Silently call a platform-paid LLM, which bills the project owner per
   visitor and violates the BYOK trust model.
-- Return a generic refusal — throws away the work the agent already
+- Return a generic refusal: throws away the work the agent already
   did before the LLM rewrite step.
 
 ## rationale
@@ -107,10 +107,10 @@ bad key, network), making the fallback the resilience story too.
 
 ## evidence
 
-- `app.py` — `render_answer` catches `MissingKeyError`.
-- `src/config.py` — `MissingKeyError` raised by `get_keys`.
-- `src/agent/answerer.py` — the deterministic cited-answer path.
-- `docs/trust_model.md` — BYOK rule and the no-platform-keys promise.
+- `app.py`: `render_answer` catches `MissingKeyError`.
+- `src/config.py`: `MissingKeyError` raised by `get_keys`.
+- `src/agent/answerer.py`: the deterministic cited-answer path.
+- `docs/trust_model.md`: BYOK rule and the no-platform-keys promise.
 
 ## rollback
 

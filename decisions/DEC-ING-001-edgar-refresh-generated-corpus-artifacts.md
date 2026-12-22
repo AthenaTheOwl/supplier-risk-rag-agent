@@ -79,13 +79,13 @@ out of this scope.
 
 ## alternatives
 
-- Live EDGAR pull on every Streamlit query - rejected because it would
+- Live EDGAR pull on every Streamlit query: rejected because it would
   add latency, make the demo depend on SEC availability, and blur the
   deterministic eval boundary.
-- Commit the refreshed EDGAR corpus to git each month - rejected because
+- Commit the refreshed EDGAR corpus to git each month: rejected because
   generated filing data can be large and noisy, and monthly churn would
   make code review harder.
-- Build investor rollup while adding refresh - rejected because rollup
+- Build investor rollup while adding refresh: rejected because rollup
   needs its own input model, aggregation semantics, and eval proof.
 
 ## rationale

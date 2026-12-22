@@ -87,13 +87,13 @@ Anthropic (default) or OpenAI via the `LLM_PROVIDER` env var read in
 
 ## alternatives
 
-- Hard-code Anthropic — bakes in vendor risk and blocks
+- Hard-code Anthropic: bakes in vendor risk and blocks
   workspace-level switching.
-- Hard-code OpenAI — drops the Anthropic prompt-caching annotation
+- Hard-code OpenAI: drops the Anthropic prompt-caching annotation
   and forces re-tuning the prompts.
-- Multi-vendor model routing — premature; no cost data justifies a
+- Multi-vendor model routing: premature; no cost data justifies a
   routing layer today.
-- Adopt a framework — framework churn risk for less surface area
+- Adopt a framework: framework churn risk for less surface area
   than the hand-written abstraction.
 
 ## rationale
@@ -108,10 +108,10 @@ upstream retirement notice.
 
 ## evidence
 
-- `src/agent/llm.py` — the dispatch implementation.
-- `src/config.py` — the env-reading boundary.
-- `README.md` — the model id paragraph and deprecation pointer.
-- `app.py` — calls `get_model_config()` without hard-coding a vendor.
+- `src/agent/llm.py`: the dispatch implementation.
+- `src/config.py`: the env-reading boundary.
+- `README.md`: the model id paragraph and deprecation pointer.
+- `app.py`: calls `get_model_config()` without hard-coding a vendor.
 
 ## rollback
 

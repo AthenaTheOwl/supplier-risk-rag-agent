@@ -46,19 +46,19 @@ shape.
 
 The CI workflow runs the six governance gates on every push. A
 silent regression in the cache fallback would only surface when
-network egress fails — which is exactly when the signal matters
+network egress fails, which is exactly when the signal matters
 and exactly when no one is watching. A test makes the failure
 mode observable at PR time instead.
 
 ## evidence
 
 - `scripts/validate_decisions.py` lines around `load_remote_schema`
-  and `load_cached_schema` — the fallback path the test pins.
-- `ops/schemas-cache/decision.schema.json` — the cached schema
+  and `load_cached_schema`: the fallback path the test pins.
+- `ops/schemas-cache/decision.schema.json`: the cached schema
   the test asserts against.
 - `decisions/DEC-CDCP-001-install-cdcp-governance.md` (and the
-  nine others) — the corpus the cached schema validates.
-- `.agents/AGENTS.md` lines around `## Cross-repo links` — the
+  nine others), the corpus the cached schema validates.
+- `.agents/AGENTS.md` lines around `## Cross-repo links`: the
   policy that names the schema source URL and the cache path.
 
 ## promotion path

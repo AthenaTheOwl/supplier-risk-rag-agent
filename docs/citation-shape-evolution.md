@@ -49,7 +49,7 @@ Consumers today:
 
 ## why a field shrink is irreversible today
 
-Removing a field — say, `section` — would silently break the
+Removing a field (say, `section`) would silently break the
 citations expander in `app.py`, the verifier's chunk-id lookup, and
 every test that constructs a `Citation` with the old shape. The
 frozen dataclass makes mutation impossible, which is the intended
@@ -114,7 +114,7 @@ forward path is:
    keep operating on `Citation`. `CitationV2` ships in the module
    but is unused.
 2. **Wire one consumer to V2.** Pick the lowest-stakes consumer
-   first — the citations expander in `app.py`. Add a feature flag
+   first: the citations expander in `app.py`. Add a feature flag
    on `ModelConfig` (`citation_shape_version`, default `"v1"`)
    that selects which shape `render_answer` reads. With the flag
    off, V1 ships unchanged; with the flag on, V2 renders the
@@ -135,8 +135,8 @@ forward path is:
    the default, mark V1 deprecated in a follow-up DEC. Remove
    the V1 dataclass only after every consumer has migrated.
 
-A field shrink — the move that DEC-CIT-002 flagged as irreversible
-— is a special case of step 6. To shrink V1's shape, ship the
+A field shrink (the move that DEC-CIT-002 flagged as irreversible)
+is a special case of step 6. To shrink V1's shape, ship the
 shrunk shape as V2, migrate consumers across the dual-type period,
 and remove V1 in a later commit. The shrink is no longer a
 single-commit shape change; it is a multi-release migration with
@@ -147,7 +147,7 @@ an eval gate at every step.
 The V2 dataclass is a sketch today, not a commit. It ships when:
 
 - A real consumer needs a field V1 cannot supply. The
-  `source_url` field is the likeliest trigger — once the
+  `source_url` field is the likeliest trigger: once the
   full-EDGAR fetch lands, a citation should resolve to a clickable
   SEC URL, and putting that on the dataclass is cleaner than
   packing it into `metadata`.
