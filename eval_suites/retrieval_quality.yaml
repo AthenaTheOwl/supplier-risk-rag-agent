@@ -62,3 +62,6 @@ cases:
   - id: rq_021
     query: "What shares of NVIDIA revenue came from three direct customers in the third quarter of fiscal year 2027?"
     expected_accessions: ["0001045810-26-000101"]
+  - id: rq_022
+    query: "Did any customer account for 10% or more of Micron total revenue for the first three months of 2027?"
+    expected_accessions: ["0000723125-26-000044"]
