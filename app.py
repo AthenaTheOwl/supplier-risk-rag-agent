@@ -297,6 +297,7 @@ def main() -> None:
     ask_tab, compare_tab, rollup_tab = st.tabs(["Ask filings", "Compare filings", "Investor rollup"])
     with ask_tab:
         example_queries = [
+            "Did any customer account for 10% or more of Micron total revenue for the first three months of 2027?",
             "What shares of NVIDIA revenue came from three direct customers in the third quarter of fiscal year 2027?",
             "What share of NVIDIA revenue came from one direct customer in the second quarter of fiscal year 2027?",
             "Which suppliers in this corpus disclosed export-control exposure?",

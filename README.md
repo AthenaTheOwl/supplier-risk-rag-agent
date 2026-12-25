@@ -1,6 +1,6 @@
 # Supplier risk RAG agent
 
-Twenty-two filing excerpts from ten CIKs. Ask about export controls and every answer has to point at a verbatim span; otherwise it refuses. The polite word is citation faithfulness. The useful word is receipts.
+Twenty-three filing excerpts from ten CIKs. Ask about export controls and every answer has to point at a verbatim span; otherwise it refuses. The polite word is citation faithfulness. The useful word is receipts.
 
 **Live demo:** [supplier-risk-rag-agent.streamlit.app](https://supplier-risk-rag-agent.streamlit.app)
 
@@ -28,6 +28,8 @@ Which suppliers disclosed export-control exposure?
 Then inspect the citations. If a span cannot be verified against the retrieved text, the answer should refuse instead of sounding confident.
 
 Open **Compare filings** to read the two dated NVIDIA disclosures side by side, without a key. For the July quarter NVIDIA reported one direct customer at 16% of revenue. For the October quarter it reported three at 14%, 11%, and 11%. Those disclosures do not identify customers across periods. The first starter question retrieves the October filing. [July-quarter Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm) · [October-quarter Form 10-Q, filed December 9](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm)
+
+The first starter question asks whether any customer reached 10% of Micron's revenue. Its Form 10-Q for the quarter ended December 3, 2026 says no customer reached 10% of revenue in the first three months of fiscal 2027. The same note puts one customer at 17% in the first three months of fiscal 2026. Dropping below 10% does not show that this customer bought less: total revenue rose from $13,643 million to $63,613 million between those quarters. [Micron Form 10-Q, filed December 18, Notes 13 and 16](https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm)
 
 ### Live evidence ordering
 
@@ -59,7 +61,7 @@ For the hosted demo, paste keys directly in the sidebar. The trust model is docu
 
 ## Source corpus
 
-The checked-in sample corpus holds 22 pre-chunked excerpts under `data/sample_corpus/`. They cover export controls, customer concentration, advanced packaging, supplier capacity, third-party foundries, and long-lead equipment risk.
+The checked-in sample corpus holds 23 pre-chunked excerpts under `data/sample_corpus/`. They cover export controls, customer concentration, advanced packaging, supplier capacity, third-party foundries, and long-lead equipment risk.
 
 Full EDGAR fetch is opt-in and applies a SEC-compliant `User-Agent` plus a rate cap.
 
